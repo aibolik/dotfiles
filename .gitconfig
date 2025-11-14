@@ -1,0 +1,14 @@
+[user]
+    name = Aibol Kussain
+    email = kairkanuly@gmail.com
+
+[core]
+    editor = "code --wait"
+    autocrlf = input
+    safecrlf = true
+
+[credential]
+    helper = osxkeychain
+
+[color]
+    ui = auto
