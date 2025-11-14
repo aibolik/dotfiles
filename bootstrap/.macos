@@ -1,0 +1,6 @@
+### Finder settings ###
+
+# Finder: default to column view
+defaults write com.apple.Finder FXPreferredViewStyle -string "clmv"
+
+killall Finder

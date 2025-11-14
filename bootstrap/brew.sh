@@ -25,11 +25,3 @@ fi
 BREW_PREFIX=$(brew --prefix)
 
 brew --version
-
-# Make sure we’re using the latest Homebrew.
-brew update
-
-# # Upgrade any already-installed formulae.
-brew upgrade
-
-# # Save Homebrew’s installed location.

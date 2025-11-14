@@ -1,26 +1,61 @@
 #!/usr/bin/env bash
-info () {
-  printf "\r  [ \033[00;34m..\033[0m ] $1\n"
+
+# Go to the script's directory
+cd "$HOME/.dotfiles" || exit
+
+set -e
+
+# echo "→ Updating dotfiles repo…"
+# git pull origin main
+
+function doIt() {
+    echo "→ Syncing dotfiles to your home directory…"
+
+    rsync --exclude ".git/" \
+          --exclude ".DS_Store" \
+          --exclude "bootstrap/" \
+          --exclude "manual/" \
+          --exclude "README.md" \
+          --exclude "LICENSE" \
+          --exclude ".macos" \
+          -avh --no-perms . ~
+
+    echo "✅ Synced dotfiles"
+    echo "→ Reloading shell configuration…"
+    # Reload depending on your shell
+    if [ -n "$ZSH_VERSION" ]; then
+        source ~/.zshrc
+    fi
+
+    echo "✅ Done!"
 }
 
-user () {
-  printf "\r  [ \033[0;33m??\033[0m ] $1\n"
-}
 
-success () {
-  printf "\r\033[2K  [ \033[00;32mOK\033[0m ] $1\n"
-}
+# Install homebrew
+source ./bootstrap/brew.sh
 
-fail () {
-  printf "\r\033[2K  [\033[0;31mFAIL\033[0m] $1\n"
-  echo ''
-  exit
-}
+# Install oh-my-zsh
+source ./bootstrap/oh-my-zsh.sh
 
 
-DOTFILES_ROOT=$(pwd -P)
+# Sync files (prompt safely)
+if [[ "$1" == "--force" || "$1" == "-f" ]]; then
+    doIt
+else
+    read -rp "⚠️  This may overwrite files in your home directory. Continue? (y/n) " -n 1 REPLY
+    echo ""
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        doIt
+    else
+        echo "Canceled."
+    fi
+fi
 
-echo $DOTFILES_ROOT
+unset doIt
 
-$DOTFILES_ROOT/brew/install.sh
 
+# MacOS settings
+
+echo "→ MacOS settings"
+source ./bootstrap/.macos
+echo "✅ MacOS settings applied"
