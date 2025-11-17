@@ -19,6 +19,7 @@ plugins=(
   yarn
   node
   web-search
+  macos
 )
 
 source $ZSH/oh-my-zsh.sh
